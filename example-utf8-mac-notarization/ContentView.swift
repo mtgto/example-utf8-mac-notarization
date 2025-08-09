@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Foo
 
 struct ContentView: View {
     @State private var message: String = "Loading..."
@@ -16,14 +17,10 @@ struct ContentView: View {
         }
         .padding()
         .onAppear {
-            if let url = Bundle.main.url(forResource: "ガ", withExtension: "txt") {
-                do {
-                    message = try String(contentsOf: url, encoding: .utf8)
-                } catch {
-                    message = "Error loading file: \(error.localizedDescription)"
-                }
-            } else {
-                message = "File not found"
+            do {
+                message = try Foo.readResource()
+            } catch {
+                message = "Error loading file: \(error.localizedDescription)"
             }
         }
     }
